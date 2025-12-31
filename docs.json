@@ -1,0 +1,56 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "palm",
+  "name": "Yapi",
+  "colors": {
+    "primary": "#0A0A0A",
+    "light": "#FFFFFF",
+    "dark": "#6132FD"
+  },
+  "favicon": "./fav.svg",
+  "fonts": {
+    "family": "Geist"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "pages": ["index", "quickstart", "feature", "faq"]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Community",
+          "href": "https://chat.whatsapp.com/JVxr8aKCDnz8pFoIy0N2jW",
+          "icon": "users"
+        },
+        {
+          "anchor": "Chat with Founder",
+          "href": "https://wa.me/6281317667719",
+          "icon": "user"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Start a project",
+      "href": "https://www.useyapi.com"
+    }
+  },
+  "contextual": {
+    "options": ["copy", "chatgpt", "claude", "perplexity", "cursor", "vscode"]
+  },
+  "footer": {
+    "socials": {
+      "instagram": "https://instagram.com/yapi.code",
+      "website": "https://www.useyapi.com"
+    }
+  }
+}
