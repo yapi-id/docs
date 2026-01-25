@@ -1,0 +1,168 @@
+---
+title: "Cara Kerja Pricing"
+description: "Memahami bagaimana Yapi menghitung biaya untuk aplikasi yang dibuat dengan AI."
+---
+
+Yapi menggunakan sistem berbasis **kredit** untuk billing:
+
+- **1 Kredit = Rp 1,000 IDR** (Rupiah Indonesia)
+- **$1 USD = 17 Kredit**
+- Kredit dikurangi berdasarkan penggunaan aktual model AI (token consumption)
+
+## Bagaimana Pricing Bekerja
+
+Yapi mengenakan biaya kredit berdasarkan **biaya aktual** dari menjalankan model AI, dihitung dari:
+
+1. **Input Tokens**: Token yang dikirim ke model AI (prompt Anda + context)
+2. **Output Tokens**: Token yang dihasilkan oleh model AI (response)
+3. **Model Pricing**: Setiap model AI memiliki harga berbeda per juta token
+
+## Formula Perhitungan Biaya
+
+```
+Total Biaya (USD) = (Input Tokens / 1,000,000 × Input Price) + (Output Tokens / 1,000,000 × Output Price)
+Kredit yang Dikenakan = Total Biaya (USD) × 17
+```
+
+## Pricing Model (per 1 juta token)
+
+| Model | Input Cost | Output Cost | Cocok Untuk |
+|-------|-----------|-------------|-------------|
+| **google/gemini-3-flash** | $0.20 | $3.00 | Response cepat dan hemat biaya |
+| **google/gemini-3-pro-preview** | $2.00 | $12.00 | Tugas kompleks berkualitas tinggi |
+| **minimax/minimax-m2.1** | $0.30 | $1.20 | Performa seimbang |
+| **anthropic/claude-opus-4.5** | $5.00 | $25.00 | Kualitas premium, reasoning kompleks |
+| **mistral/devstral-2** | $0.05 | $1.00 | Sangat hemat biaya, tugas sederhana |
+| **Default (model tidak dikenal)** | $0.50 | $3.00 | Fallback pricing |
+
+## Rata-rata Biaya Per Prompt
+
+Biaya sangat bervariasi tergantung pada:
+- **Panjang prompt**: Prompt lebih panjang = lebih banyak input tokens
+- **Panjang response**: Response lebih panjang = lebih banyak output tokens
+- **Model yang dipilih**: Model berbeda memiliki pricing berbeda
+- **Kompleksitas**: Tugas kompleks mungkin memerlukan lebih banyak tokens
+
+### Contoh Skenario
+
+<CardGroup cols={2}>
+  <Card title="Prompt Sederhana" icon="lightbulb">
+    **Prompt**: "Buat halaman login"
+    
+    - **Input Tokens**: ~50 tokens
+    - **Output Tokens**: ~500 tokens
+    - **Model**: `google/gemini-3-flash`
+    - **Biaya**: 
+      - Input: (50 / 1,000,000) × $0.20 = $0.00001
+      - Output: (500 / 1,000,000) × $3.00 = $0.0015
+      - **Total**: ~$0.00151 USD = **~0.026 kredit**
+  </Card>
+
+  <Card title="Prompt Menengah" icon="code">
+    **Prompt**: "Buat e-commerce store dengan product listing, cart, dan checkout"
+    
+    - **Input Tokens**: ~200 tokens
+    - **Output Tokens**: ~5,000 tokens
+    - **Model**: `google/gemini-3-flash`
+    - **Biaya**:
+      - Input: (200 / 1,000,000) × $0.20 = $0.00004
+      - Output: (5,000 / 1,000,000) × $3.00 = $0.015
+      - **Total**: ~$0.01504 USD = **~0.26 kredit**
+  </Card>
+
+  <Card title="Prompt Kompleks" icon="rocket">
+    **Prompt**: "Buat aplikasi SaaS full-stack dengan authentication, database, payment integration, admin dashboard, dan API endpoints"
+    
+    - **Input Tokens**: ~500 tokens
+    - **Output Tokens**: ~15,000 tokens
+    - **Model**: `google/gemini-3-flash`
+    - **Biaya**:
+      - Input: (500 / 1,000,000) × $0.20 = $0.0001
+      - Output: (15,000 / 1,000,000) × $3.00 = $0.045
+      - **Total**: ~$0.0451 USD = **~0.77 kredit**
+  </Card>
+
+  <Card title="Model Premium" icon="sparkles">
+    **Prompt kompleks yang sama** menggunakan `anthropic/claude-opus-4.5`
+    
+    - **Input Tokens**: ~500 tokens
+    - **Output Tokens**: ~15,000 tokens
+    - **Biaya**:
+      - Input: (500 / 1,000,000) × $5.00 = $0.0025
+      - Output: (15,000 / 1,000,000) × $25.00 = $0.375
+      - **Total**: ~$0.3775 USD = **~6.42 kredit**
+  </Card>
+</CardGroup>
+
+## Faktor-faktor Biaya
+
+### 1. Panjang Prompt
+
+- **Prompt pendek** (50-100 tokens): Biaya lebih rendah
+- **Prompt panjang** (500+ tokens): Biaya lebih tinggi
+- **Tip**: Buat prompt yang ringkas tapi jelas
+
+### 2. Kompleksitas Response
+
+- **Halaman sederhana** (1-2 komponen): ~500-1,000 output tokens
+- **Aplikasi menengah** (5-10 halaman): ~3,000-8,000 output tokens
+- **Aplikasi kompleks** (full-stack dengan banyak fitur): ~10,000-30,000+ output tokens
+
+### 3. Pemilihan Model
+
+- **Hemat biaya**: `mistral/devstral-2`, `google/gemini-3-flash`
+- **Seimbang**: `minimax/minimax-m2.1`
+- **Premium**: `google/gemini-3-pro-preview`, `anthropic/claude-opus-4.5`
+
+### 4. Iterasi
+
+- Setiap langkah/iterasi AI dikenakan biaya terpisah
+- Proyek kompleks mungkin memerlukan multiple langkah
+- **Tip**: Berikan requirements yang jelas dan lengkap untuk meminimalkan iterasi
+
+## Estimasi Biaya
+
+**Estimasi Kasar (menggunakan `google/gemini-3-flash`):**
+
+| Tipe Proyek | Estimasi Kredit | Estimasi Biaya (IDR) |
+|-------------|----------------|---------------------|
+| Landing page sederhana | 0.1 - 0.5 | Rp 100 - 500 |
+| Web app dasar (5-10 halaman) | 1 - 5 | Rp 1,000 - 5,000 |
+| Aplikasi menengah (full features) | 5 - 20 | Rp 5,000 - 20,000 |
+| Aplikasi full-stack kompleks | 20 - 100+ | Rp 20,000 - 100,000+ |
+
+<Warning>
+  Ini adalah estimasi kasar. Biaya aktual tergantung pada:
+  - Kompleksitas prompt
+  - Panjang response
+  - Jumlah iterasi
+  - Model yang dipilih
+  - Penggunaan token
+</Warning>
+
+## Tips untuk Mengoptimalkan Biaya
+
+1. **Buat prompt yang spesifik**: Requirements yang jelas mengurangi iterasi
+2. **Gunakan model yang sesuai**: Jangan gunakan model premium untuk tugas sederhana
+3. **Break down proyek kompleks**: Bangun secara bertahap daripada satu prompt besar
+4. **Review sebelum regenerate**: Periksa apakah edit kecil dapat memperbaiki masalah daripada regenerate
+5. **Monitor penggunaan**: Pantau saldo kredit dan pola penggunaan Anda
+
+## Pembelian Kredit
+
+- **Pembelian minimum**: 5 kredit (Rp 5,000)
+- **Pembelian maksimum**: 10,000 kredit (Rp 10,000,000)
+- **Jumlah preset**: 25, 50, 100, 200 kredit
+- **Biaya**: Biaya transaksi 10% dikenakan untuk pembelian kredit
+
+### Contoh Pembelian
+
+**Membeli 100 kredit:**
+- Subtotal: Rp 100,000
+- Biaya (10%): Rp 10,000
+- **Total**: Rp 110,000
+
+<Note>
+  <b>Butuh bantuan?</b> Chat dengan{" "}
+  <a href="https://wa.me/6281317667719">Founder</a>!
+</Note>

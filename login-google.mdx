@@ -1,0 +1,128 @@
+---
+title: "Login dengan Google"
+description: "Panduan lengkap untuk mengaktifkan autentikasi Google OAuth di aplikasi Yapi Anda."
+---
+
+Aktifkan Google Sign-In di aplikasi yang dibuat dengan Yapi. Ini memungkinkan pengguna untuk melakukan autentikasi menggunakan akun Google mereka.
+
+<Warning>
+  Google OAuth hanya bekerja di versi **published** aplikasi Anda, tidak di environment preview/sandbox.
+</Warning>
+
+## Prasyarat
+
+- Akun Google Cloud Platform (GCP)
+- Google Cloud project dengan OAuth consent screen yang sudah dikonfigurasi
+
+## Langkah 1: Buat Google OAuth Credentials
+
+### 1.1. Masuk ke Google Cloud Console
+
+1. Kunjungi [Google Cloud Console](https://console.cloud.google.com/)
+2. Login dengan akun Google Anda
+3. Buat project baru atau pilih project yang sudah ada
+
+### 1.2. Aktifkan Google+ API
+
+1. Di Google Cloud Console, masuk ke **APIs & Services** → **Library**
+2. Cari "Google+ API" atau "Google Identity"
+3. Klik dan tekan **Enable**
+
+### 1.3. Konfigurasi OAuth Consent Screen
+
+1. Masuk ke **APIs & Services** → **OAuth consent screen**
+2. Pilih **External** (kecuali Anda memiliki akun Google Workspace)
+3. Isi informasi yang diperlukan:
+   - **App name**: Nama aplikasi Anda
+   - **User support email**: Alamat email Anda
+   - **Developer contact information**: Alamat email Anda
+4. Klik **Save and Continue**
+5. Di halaman **Scopes**, klik **Save and Continue** (default scopes biasanya sudah cukup)
+6. Di halaman **Test users** (jika dalam mode testing), tambahkan alamat email test, lalu klik **Save and Continue**
+7. Review dan klik **Back to Dashboard**
+
+### 1.4. Buat OAuth 2.0 Credentials
+
+1. Masuk ke **APIs & Services** → **Credentials**
+2. Klik **+ CREATE CREDENTIALS** → **OAuth client ID**
+3. Jika diminta, konfigurasi OAuth consent screen terlebih dahulu (ikuti Langkah 1.3 di atas)
+4. Pilih **Web application** sebagai tipe aplikasi
+5. Isi detailnya:
+   - **Name**: Beri nama untuk OAuth client Anda (contoh: "My App OAuth Client")
+   - **Authorized JavaScript origins**: 
+     - Untuk production: `https://[your-subdomain].useyapi.com`
+     - Anda dapat menambahkan multiple origins jika diperlukan
+   - **Authorized redirect URIs**:
+     - Untuk production: `https://[your-subdomain].useyapi.com/api/auth/callback/google`
+     - **Penting:** Path yang tepat `/api/auth/callback/google` diperlukan
+6. Klik **Create**
+7. **Salin Client ID dan Client Secret** - Anda akan membutuhkannya di langkah berikutnya
+
+<Warning>
+  - Redirect URI harus cocok persis: `/api/auth/callback/google`
+  - Anda dapat menambahkan multiple authorized redirect URIs untuk environment yang berbeda
+  - Jaga kerahasiaan Client Secret Anda - jangan pernah mengeksposnya di client-side code
+</Warning>
+
+## Langkah 2: Tambahkan Credentials ke Proyek Yapi
+
+1. Masuk ke proyek Yapi Anda
+2. Navigasi ke tab **Env**
+3. Tambahkan environment variables berikut:
+
+| Nama Variable | Deskripsi | Contoh |
+|--------------|-----------|--------|
+| `GOOGLE_CLIENT_ID` | Google OAuth Client ID Anda | `123456789-abcdefg.apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret Anda | `GOCSPX-xxxxxxxxxxxxx` |
+
+<Info>
+  - Credentials ini hanya digunakan di versi **published**
+  - Environment preview/sandbox tidak mendukung Google OAuth
+  - Pastikan menggunakan Client ID dan Client Secret yang benar dari Google Cloud Console
+</Info>
+
+## Langkah 3: Publish Proyek Anda
+
+1. Klik tombol **Publish** di proyek Yapi Anda
+2. Tunggu deployment selesai
+3. Aplikasi published Anda sekarang akan memiliki Google OAuth credentials yang tersedia
+
+## Langkah 4: Minta AI untuk Integrasi Google Login
+
+Di chat proyek Yapi Anda, beri tahu AI:
+```
+Tolong tambahkan fitur login dengan Google menggunakan OAuth
+```
+
+AI akan otomatis setup integrasi Google OAuth menggunakan Better Auth dan environment variables Anda.
+
+## Langkah 5: Test Google Login
+
+1. Kunjungi aplikasi published Anda
+2. Navigasi ke halaman sign-in
+3. Klik tombol "Sign in with Google"
+4. Selesaikan flow autentikasi Google
+5. Verifikasi bahwa Anda berhasil login
+
+## Troubleshooting
+
+<Accordion title="Error: 'Redirect URI mismatch'">
+  **Solusi:** Pastikan redirect URI di Google Cloud Console cocok persis dengan: `https://[your-subdomain].useyapi.com/api/auth/callback/google`
+</Accordion>
+
+<Accordion title="Error: 'OAuth consent screen not configured'">
+  **Solusi:** Selesaikan konfigurasi OAuth consent screen di Google Cloud Console (Langkah 1.3)
+</Accordion>
+
+<Accordion title="Error: 'Invalid client'">
+  **Solusi:** Periksa kembali bahwa Anda telah menyalin Client ID dan Client Secret yang benar dari Google Cloud Console
+</Accordion>
+
+<Accordion title="Google login tidak muncul di preview">
+  **Solusi:** Google OAuth hanya bekerja di versi published. Publish proyek Anda terlebih dahulu.
+</Accordion>
+
+<Note>
+  <b>Butuh bantuan?</b> Chat dengan{" "}
+  <a href="https://wa.me/6281317667719">Founder</a>!
+</Note>

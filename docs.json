@@ -14,19 +14,27 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
-        "pages": ["index", "quickstart", "feature", "faq"]
+        "tab": "Panduan",
+        "pages": [
+          "index",
+          "quickstart",
+          "feature",
+          "integrasi-pembayaran",
+          "login-google",
+          "pricing",
+          "faq"
+        ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Community",
+          "anchor": "Komunitas",
           "href": "https://chat.whatsapp.com/JVxr8aKCDnz8pFoIy0N2jW",
           "icon": "users"
         },
         {
-          "anchor": "Chat with Founder",
+          "anchor": "Chat dengan Founder",
           "href": "https://wa.me/6281317667719",
           "icon": "user"
         }
@@ -40,7 +48,7 @@
   "navbar": {
     "primary": {
       "type": "button",
-      "label": "Start a project",
+      "label": "Mulai Proyek",
       "href": "https://www.useyapi.com"
     }
   },

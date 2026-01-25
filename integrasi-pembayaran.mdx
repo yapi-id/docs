@@ -1,0 +1,277 @@
+---
+title: "Integrasi Pembayaran"
+description: "Panduan lengkap untuk mengintegrasikan payment gateway menggunakan model BYOK (Bring Your Own Key)."
+---
+
+Yapi mendukung integrasi payment gateway menggunakan model **BYOK (Bring Your Own Key)**. Ini berarti Anda menggunakan kredensial API Anda sendiri dari penyedia payment gateway, memberikan Anda kontrol penuh atas proses pembayaran.
+
+<Info>
+  Saat ini, kami hanya mendukung model BYOK untuk payment gateway. Integrasi native tidak lagi tersedia.
+</Info>
+
+## Payment Gateway yang Didukung
+
+<CardGroup cols={3}>
+  <Card title="Midtrans" icon="credit-card" href="#midtrans">
+    Payment gateway terpopuler di Indonesia dengan SNAP checkout
+  </Card>
+  <Card title="Xendit" icon="wallet" href="#xendit">
+    Platform pembayaran lengkap untuk Asia Tenggara
+  </Card>
+  <Card title="Pakasir" icon="shopping-cart" href="#pakasir">
+    Payment aggregator Indonesia dengan biaya murah & mudah
+  </Card>
+</CardGroup>
+
+## Langkah Umum Setup
+
+Semua payment gateway mengikuti proses setup yang serupa:
+
+1. **Dapatkan API Credentials** - Daftar dan dapatkan API keys dari dashboard penyedia payment gateway
+2. **Set Environment Variables** - Tambahkan environment variables yang diperlukan di tab **Env** proyek Yapi Anda
+3. **Restart Preview** - Klik tombol Restart di preview Anda untuk menerapkan perubahan
+4. **Konfigurasi Webhook** - Setup webhook URL di dashboard penyedia payment gateway
+5. **Minta AI untuk Integrasi** - Beri tahu AI assistant untuk setup payment gateway
+6. **Test** - Buat transaksi test untuk memverifikasi semuanya bekerja
+
+---
+
+## Midtrans {#midtrans}
+
+**Deskripsi:** Payment gateway terpopuler di Indonesia dengan SNAP checkout
+
+**Metode Pembayaran yang Didukung:** Virtual Accounts, E-wallets (GoPay, OVO, DANA, LinkAja), Credit Cards, QRIS
+
+**Pricing:** [Lihat Midtrans Pricing](https://midtrans.com/id/biaya)
+
+**Dashboard:** [Midtrans Dashboard](https://dashboard.midtrans.com)
+
+### Langkah 1: Dapatkan API Credentials
+
+1. Daftar atau login ke [Midtrans Dashboard](https://dashboard.midtrans.com)
+2. Navigasi ke **Settings** → **Access Keys**
+3. Salin **Server Key** dan **Client Key** Anda
+   - **Server Key**: Digunakan untuk backend API calls (jaga kerahasiaannya!)
+   - **Client Key**: Digunakan untuk frontend SNAP integration (aman untuk diekspos)
+
+### Langkah 2: Set Environment Variables
+
+Masuk ke tab **Env** proyek Yapi Anda dan tambahkan environment variables berikut:
+
+| Nama Variable | Deskripsi | Contoh |
+|--------------|-----------|--------|
+| `MIDTRANS_SERVER_KEY` | Server key dari Dashboard Midtrans | `SB-Mid-server-xxxxx` |
+| `MIDTRANS_CLIENT_KEY` | Client key untuk frontend SNAP | `SB-Mid-client-xxxxx` |
+| `MIDTRANS_IS_PRODUCTION` | Set ke `true` untuk production mode (opsional) | `true` atau `false` |
+
+<Warning>
+  Biarkan `MIDTRANS_IS_PRODUCTION` kosong atau set ke `false` untuk sandbox/testing mode.
+</Warning>
+
+### Langkah 3: Restart Preview
+
+Setelah menambahkan environment variables, klik tombol **Restart** di preview Anda untuk menerapkan perubahan.
+
+### Langkah 4: Konfigurasi Webhook URL
+
+Di dashboard Midtrans Anda, masuk ke **Settings** → **Configuration** → **Webhook URL**:
+
+**Untuk Testing (Sandbox):**
+```
+https://[your-sandbox-url].useyapi.com/api/webhooks/midtrans
+```
+
+**Untuk Production:**
+```
+https://[your-subdomain].useyapi.com/api/webhooks/midtrans
+```
+
+<Info>
+  - URL sandbox muncul setelah Anda klik **Restart** di preview Anda
+  - URL production muncul setelah Anda **Publish** proyek Anda
+  - Jika sudah pernah publish, klik **Publish** lagi untuk menerapkan environment variables terbaru
+</Info>
+
+### Langkah 5: Minta AI untuk Integrasi
+
+Di chat proyek Yapi Anda, beri tahu AI:
+```
+Tolong pakai Midtrans untuk payment gateway
+```
+
+AI akan otomatis setup integrasi pembayaran menggunakan environment variables Anda.
+
+### Langkah 6: Test Pembayaran
+
+1. Buat transaksi test di aplikasi Anda
+2. Gunakan test cards Midtrans (tersedia di dashboard)
+3. Verifikasi bahwa webhook mengupdate status order Anda dengan benar
+
+---
+
+## Xendit {#xendit}
+
+**Deskripsi:** Platform pembayaran lengkap untuk Asia Tenggara
+
+**Metode Pembayaran yang Didukung:** Virtual Accounts, E-wallets, Credit Cards, QRIS, Retail Outlets
+
+**Pricing:** [Lihat Xendit Pricing](https://www.xendit.co/id/biaya/)
+
+**Dashboard:** [Xendit Dashboard](https://dashboard.xendit.co)
+
+### Langkah 1: Dapatkan API Credentials
+
+1. Daftar atau login ke [Xendit Dashboard](https://dashboard.xendit.co)
+2. Navigasi ke **Settings** → **API Keys**
+3. Salin **Secret Key** Anda
+4. Masuk ke **Settings** → **Webhooks** dan buat webhook token (atau gunakan yang sudah ada)
+
+### Langkah 2: Set Environment Variables
+
+Masuk ke tab **Env** proyek Yapi Anda dan tambahkan environment variables berikut:
+
+| Nama Variable | Deskripsi | Contoh |
+|--------------|-----------|--------|
+| `XENDIT_SECRET_KEY` | Secret key dari Dashboard Xendit | `xnd_development_xxxxx` |
+| `XENDIT_WEBHOOK_TOKEN` | Token verifikasi webhook | `whsec_xxxxx` |
+
+### Langkah 3: Restart Preview
+
+Setelah menambahkan environment variables, klik tombol **Restart** di preview Anda untuk menerapkan perubahan.
+
+### Langkah 4: Konfigurasi Webhook URL
+
+Di dashboard Xendit Anda, masuk ke **Settings** → **Webhooks**:
+
+**Untuk Testing (Sandbox):**
+```
+https://[your-sandbox-url].useyapi.com/api/webhooks/xendit
+```
+
+**Untuk Production:**
+```
+https://[your-subdomain].useyapi.com/api/webhooks/xendit
+```
+
+<Info>
+  - URL sandbox muncul setelah Anda klik **Restart** di preview Anda
+  - URL production muncul setelah Anda **Publish** proyek Anda
+  - Jika sudah pernah publish, klik **Publish** lagi untuk menerapkan environment variables terbaru
+</Info>
+
+### Langkah 5: Minta AI untuk Integrasi
+
+Di chat proyek Yapi Anda, beri tahu AI:
+```
+Tolong pakai Xendit untuk payment gateway
+```
+
+AI akan otomatis setup integrasi pembayaran menggunakan environment variables Anda.
+
+### Langkah 6: Test Pembayaran
+
+1. Buat transaksi test di aplikasi Anda
+2. Gunakan test credentials Xendit (tersedia di dashboard)
+3. Verifikasi bahwa webhook mengupdate status order Anda dengan benar
+
+---
+
+## Pakasir {#pakasir}
+
+**Deskripsi:** Payment aggregator Indonesia dengan biaya murah & mudah
+
+**Metode Pembayaran yang Didukung:** Virtual Accounts (multiple banks), QRIS, PayPal
+
+**Pricing:** [Lihat Pakasir Pricing](https://pakasir.com/p/pricing)
+
+**Dashboard:** [Pakasir Dashboard](https://app.pakasir.com)
+
+### Langkah 1: Dapatkan API Credentials
+
+1. Daftar atau login ke [Pakasir Dashboard](https://app.pakasir.com)
+2. Buat **Project** baru (setiap project mewakili satu website/app)
+3. Di detail project Anda, salin:
+   - **Project Slug**: Identifier unik untuk project Anda
+   - **API Key**: API key project Anda
+
+<Info>
+  Anda dapat membuat multiple projects dalam satu akun Pakasir untuk website/app yang berbeda.
+</Info>
+
+### Langkah 2: Set Environment Variables
+
+Masuk ke tab **Env** proyek Yapi Anda dan tambahkan environment variables berikut:
+
+| Nama Variable | Deskripsi | Contoh |
+|--------------|-----------|--------|
+| `PAKASIR_PROJECT_SLUG` | Slug proyek dari Pakasir | `my-project-name` |
+| `PAKASIR_API_KEY` | API key dari pengaturan proyek | `pk_xxxxx` |
+
+### Langkah 3: Restart Preview
+
+Setelah menambahkan environment variables, klik tombol **Restart** di preview Anda untuk menerapkan perubahan.
+
+### Langkah 4: Konfigurasi Webhook URL
+
+Di dashboard Pakasir Anda, masuk ke **Settings** project Anda → **Webhook URL**:
+
+**Untuk Testing (Sandbox):**
+```
+https://[your-sandbox-url].useyapi.com/api/webhooks/pakasir
+```
+
+**Untuk Production:**
+```
+https://[your-subdomain].useyapi.com/api/webhooks/pakasir
+```
+
+<Info>
+  - URL sandbox muncul setelah Anda klik **Restart** di preview Anda
+  - URL production muncul setelah Anda **Publish** proyek Anda
+  - Jika sudah pernah publish, klik **Publish** lagi untuk menerapkan environment variables terbaru
+</Info>
+
+### Langkah 5: Minta AI untuk Integrasi
+
+Di chat proyek Yapi Anda, beri tahu AI:
+```
+Tolong pakai Pakasir untuk payment gateway
+```
+
+AI akan otomatis setup integrasi pembayaran menggunakan environment variables Anda.
+
+### Langkah 6: Test Pembayaran
+
+1. Buat transaksi test di aplikasi Anda
+2. Gunakan sandbox mode Pakasir untuk testing
+3. Verifikasi bahwa webhook mengupdate status order Anda dengan benar
+
+### Metode Pembayaran Pakasir yang Tersedia
+
+- `qris` - QRIS (QR Code)
+- `bri_va` - Bank BRI Virtual Account
+- `bni_va` - Bank BNI Virtual Account
+- `cimb_niaga_va` - CIMB Niaga Virtual Account
+- `permata_va` - Bank Permata Virtual Account
+- `sampoerna_va` - Bank Sampoerna Virtual Account
+- `bnc_va` - Bank BNC Virtual Account
+- `maybank_va` - Maybank Virtual Account
+- `atm_bersama_va` - ATM Bersama Virtual Account
+- `artha_graha_va` - Bank Artha Graha Virtual Account
+
+---
+
+## Troubleshooting
+
+Jika Anda mengalami masalah selama integrasi:
+
+1. Pastikan semua environment variables sudah di-set dengan benar
+2. Verifikasi webhook URL cocok persis (termasuk `https://` dan paths)
+3. Pastikan Anda sudah restart/preview atau republish setelah menambahkan env vars
+4. Review dashboard penyedia payment gateway untuk pesan error
+5. Hubungi support jika masalah masih berlanjut
+
+<Note>
+  <b>Butuh bantuan?</b> Chat dengan{" "}
+  <a href="https://wa.me/6281317667719">Founder</a>!
+</Note>

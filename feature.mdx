@@ -1,11 +1,11 @@
 ---
-title: "Feature"
-description: "Explore our platform features."
+title: "Fitur"
+description: "Jelajahi semua fitur yang tersedia di platform Yapi."
 ---
 
-### 1. Run in background
+### 1. Berjalan di Background
 
-You can leave your browser or close tab while the AI is processing.
+Anda dapat meninggalkan browser atau menutup tab sementara AI sedang memproses.
 
 <video
   autoPlay
@@ -16,25 +16,31 @@ You can leave your browser or close tab while the AI is processing.
   src="/asset/3.webm"
 ></video>
 
-### 2. Local payment gateway
+### 2. Integrasi Payment Gateway (BYOK)
 
-Our platform is natively integrated with Xendit for Indonesia's market. All projects are integrated in one <a href="https://www.useyapi.com/dashboard/payment" target="_blank">Payment Dashboard</a> with <b>Payout</b> feature.
+Platform kami mendukung integrasi payment gateway menggunakan model **BYOK (Bring Your Own Key)**. Saat ini, kami mendukung beberapa payment gateway populer seperti Midtrans, Xendit, dan Pakasir. Anda menggunakan kredensial API Anda sendiri dari penyedia payment gateway, memberikan Anda kontrol penuh atas proses pembayaran.
 
-### 3. Custom domain
+Pelajari lebih lanjut di <a href="/integrasi-pembayaran" target="_blank">panduan integrasi pembayaran</a>.
 
-Contact us to connect your custom domain to your project by adding CNAME record to our subdomain (Free for `.my.id` domain).
+<Warning>
+  Saat ini, kami hanya mendukung model BYOK untuk payment gateway. Integrasi native dengan Xendit tidak lagi tersedia.
+</Warning>
 
-| Type  | Name | Content                 |
+### 3. Custom Domain
+
+Hubungi kami untuk menghubungkan custom domain Anda ke proyek dengan menambahkan record CNAME ke subdomain kami (Gratis untuk domain `.my.id`).
+
+| Tipe  | Nama | Konten                 |
 | ----- | ---- | ----------------------- |
 | CNAME | www  | yourproject.useyapi.com |
 
-### 4. Pay as you go pricing
+### 4. Pay as You Go Pricing
 
-Top up AI credits based on your needs and buy hosting slot per project and even you can reuse or switch it between your projects! Learn more about <a href="https://useyapi.com/pricing" target="_blank">Our pricing</a>.
+Top up kredit AI sesuai kebutuhan Anda dan beli hosting slot per proyek. Anda bahkan dapat menggunakan kembali atau memindahkannya antar proyek Anda! Pelajari lebih lanjut tentang <a href="/pricing" target="_blank">cara kerja pricing</a>.
 
-#### Example credit usage
+#### Contoh penggunaan kredit
 
 ```
-Change the text color → ~0.2 credits
-E-commerce with auth & payment gateway feature → ~1 credit
+Ubah warna teks → ~0.2 kredit
+E-commerce dengan auth & payment gateway → ~1 kredit
 ```
