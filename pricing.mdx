@@ -9,144 +9,140 @@ Yapi menggunakan sistem berbasis **kredit** untuk billing:
 - **$1 USD = 17 Kredit**
 - Kredit dikurangi berdasarkan penggunaan aktual model AI (token consumption)
 
+## Tiga Tingkat Model AI
+
+Yapi menggunakan tiga kategori model AI dengan harga berbeda:
+
+<CardGroup cols={3}>
+  <Card title="Model Murah" icon="dollar-sign">
+    **mistral/devstral-2**
+    
+    Cocok untuk tugas sederhana dan prototyping cepat. Kualitas baik untuk kebutuhan dasar.
+  </Card>
+  
+  <Card title="Model Sedang" icon="balance-scale">
+    **gemini-flash**
+    
+    Pilihan seimbang antara kualitas dan biaya. Cocok untuk sebagian besar aplikasi web.
+  </Card>
+  
+  <Card title="Model Mahal" icon="sparkles">
+    **gemini-pro**
+    
+    Kualitas premium untuk tugas kompleks dan aplikasi yang membutuhkan reasoning tingkat tinggi.
+  </Card>
+</CardGroup>
+
 ## Bagaimana Pricing Bekerja
 
 Yapi mengenakan biaya kredit berdasarkan **biaya aktual** dari menjalankan model AI, dihitung dari:
 
 1. **Input Tokens**: Token yang dikirim ke model AI (prompt Anda + context)
 2. **Output Tokens**: Token yang dihasilkan oleh model AI (response)
-3. **Model Pricing**: Setiap model AI memiliki harga berbeda per juta token
-
-## Formula Perhitungan Biaya
-
-```
-Total Biaya (USD) = (Input Tokens / 1,000,000 × Input Price) + (Output Tokens / 1,000,000 × Output Price)
-Kredit yang Dikenakan = Total Biaya (USD) × 17
-```
+3. **Model yang Dipilih**: Setiap model memiliki harga berbeda per juta token
 
 ## Pricing Model (per 1 juta token)
 
-| Model | Input Cost | Output Cost | Cocok Untuk |
-|-------|-----------|-------------|-------------|
-| **google/gemini-3-flash** | $0.20 | $3.00 | Response cepat dan hemat biaya |
-| **google/gemini-3-pro-preview** | $2.00 | $12.00 | Tugas kompleks berkualitas tinggi |
-| **minimax/minimax-m2.1** | $0.30 | $1.20 | Performa seimbang |
-| **anthropic/claude-opus-4.5** | $5.00 | $25.00 | Kualitas premium, reasoning kompleks |
-| **mistral/devstral-2** | $0.05 | $1.00 | Sangat hemat biaya, tugas sederhana |
-| **Default (model tidak dikenal)** | $0.50 | $3.00 | Fallback pricing |
+| Model | Input Cost | Output Cost | Kategori |
+|-------|-----------|-------------|----------|
+| **mistral/devstral-2** | $0.05 | $1.00 | Model Murah |
+| **gemini-flash** | $0.20 | $3.00 | Model Sedang |
+| **gemini-pro** | $2.00 | $12.00 | Model Mahal |
 
-## Rata-rata Biaya Per Prompt
+## Estimasi Biaya Per Tipe Proyek
 
-Biaya sangat bervariasi tergantung pada:
-- **Panjang prompt**: Prompt lebih panjang = lebih banyak input tokens
-- **Panjang response**: Response lebih panjang = lebih banyak output tokens
-- **Model yang dipilih**: Model berbeda memiliki pricing berbeda
-- **Kompleksitas**: Tugas kompleks mungkin memerlukan lebih banyak tokens
-
-### Contoh Skenario
+Berikut adalah estimasi biaya untuk berbagai tipe proyek. **Perhatikan bahwa ini adalah estimasi dengan markup untuk mengatur ekspektasi** - biaya aktual bisa lebih rendah atau lebih tinggi tergantung kompleksitas:
 
 <CardGroup cols={2}>
-  <Card title="Prompt Sederhana" icon="lightbulb">
-    **Prompt**: "Buat halaman login"
+  <Card title="Landing Page" icon="globe">
+    **Estimasi**: Rp 10,000 - 20,000
     
-    - **Input Tokens**: ~50 tokens
-    - **Output Tokens**: ~500 tokens
-    - **Model**: `google/gemini-3-flash`
-    - **Biaya**: 
-      - Input: (50 / 1,000,000) × $0.20 = $0.00001
-      - Output: (500 / 1,000,000) × $3.00 = $0.0015
-      - **Total**: ~$0.00151 USD = **~0.026 kredit**
+    Halaman landing sederhana dengan beberapa section (hero, features, pricing, footer). Cocok menggunakan **Model Sedang** (gemini-flash).
+    
+    *Biaya bisa lebih rendah untuk landing page sangat sederhana, atau lebih tinggi untuk landing page dengan banyak animasi dan interaksi kompleks.*
   </Card>
 
-  <Card title="Prompt Menengah" icon="code">
-    **Prompt**: "Buat e-commerce store dengan product listing, cart, dan checkout"
+  <Card title="Web App Dasar" icon="layout">
+    **Estimasi**: Rp 20,000 - 50,000
     
-    - **Input Tokens**: ~200 tokens
-    - **Output Tokens**: ~5,000 tokens
-    - **Model**: `google/gemini-3-flash`
-    - **Biaya**:
-      - Input: (200 / 1,000,000) × $0.20 = $0.00004
-      - Output: (5,000 / 1,000,000) × $3.00 = $0.015
-      - **Total**: ~$0.01504 USD = **~0.26 kredit**
+    Aplikasi web dengan 5-10 halaman, form sederhana, dan CRUD dasar. Cocok menggunakan **Model Sedang** (gemini-flash).
+    
+    *Contoh: Blog, portfolio website, company profile, simple dashboard.*
   </Card>
 
-  <Card title="Prompt Kompleks" icon="rocket">
-    **Prompt**: "Buat aplikasi SaaS full-stack dengan authentication, database, payment integration, admin dashboard, dan API endpoints"
+  <Card title="E-commerce Store" icon="shopping-cart">
+    **Estimasi**: Rp 50,000 - 150,000
     
-    - **Input Tokens**: ~500 tokens
-    - **Output Tokens**: ~15,000 tokens
-    - **Model**: `google/gemini-3-flash`
-    - **Biaya**:
-      - Input: (500 / 1,000,000) × $0.20 = $0.0001
-      - Output: (15,000 / 1,000,000) × $3.00 = $0.045
-      - **Total**: ~$0.0451 USD = **~0.77 kredit**
+    Toko online lengkap dengan product listing, cart, checkout, dan payment integration. Cocok menggunakan **Model Sedang** (gemini-flash) atau **Model Mahal** (gemini-pro) untuk fitur kompleks.
+    
+    *Biaya bisa lebih tinggi jika memerlukan banyak custom features dan integrasi payment yang kompleks.*
   </Card>
 
-  <Card title="Model Premium" icon="sparkles">
-    **Prompt kompleks yang sama** menggunakan `anthropic/claude-opus-4.5`
+  <Card title="Aplikasi Full-Stack Kompleks" icon="rocket">
+    **Estimasi**: Rp 150,000 - 500,000+
     
-    - **Input Tokens**: ~500 tokens
-    - **Output Tokens**: ~15,000 tokens
-    - **Biaya**:
-      - Input: (500 / 1,000,000) × $5.00 = $0.0025
-      - Output: (15,000 / 1,000,000) × $25.00 = $0.375
-      - **Total**: ~$0.3775 USD = **~6.42 kredit**
+    Aplikasi SaaS lengkap dengan authentication, database, admin dashboard, API endpoints, dan fitur-fitur kompleks. Disarankan menggunakan **Model Mahal** (gemini-pro) untuk kualitas terbaik.
+    
+    *Biaya sangat bervariasi tergantung jumlah fitur, kompleksitas logic, dan jumlah iterasi yang diperlukan.*
   </Card>
 </CardGroup>
 
-## Faktor-faktor Biaya
+<Warning>
+  **Penting**: Estimasi di atas sudah termasuk markup untuk mengatur ekspektasi. Biaya aktual bisa lebih rendah atau lebih tinggi tergantung:
+  
+  - Kompleksitas prompt dan requirements
+  - Panjang response yang dihasilkan
+  - Jumlah iterasi dan revisi
+  - Model yang dipilih (Murah/Sedang/Mahal)
+  - Penggunaan token aktual
+  
+  Mulai dari landing page sederhana (Rp 10-20rb) dan naik sesuai kompleksitas proyek Anda.
+</Warning>
 
-### 1. Panjang Prompt
+## Faktor-faktor yang Mempengaruhi Biaya
+
+### 1. Pemilihan Model
+
+- **Model Murah** (mistral/devstral-2): Paling hemat biaya, cocok untuk prototyping dan tugas sederhana
+- **Model Sedang** (gemini-flash): Pilihan seimbang untuk sebagian besar aplikasi web
+- **Model Mahal** (gemini-pro): Kualitas terbaik untuk aplikasi kompleks yang membutuhkan reasoning tingkat tinggi
+
+**Tip**: Mulai dengan Model Sedang untuk sebagian besar proyek. Gunakan Model Murah untuk eksperimen cepat, dan Model Mahal hanya untuk fitur yang benar-benar kompleks.
+
+### 2. Panjang Prompt
 
 - **Prompt pendek** (50-100 tokens): Biaya lebih rendah
 - **Prompt panjang** (500+ tokens): Biaya lebih tinggi
-- **Tip**: Buat prompt yang ringkas tapi jelas
+- **Tip**: Buat prompt yang ringkas tapi jelas dan spesifik
 
-### 2. Kompleksitas Response
+### 3. Kompleksitas Response
 
 - **Halaman sederhana** (1-2 komponen): ~500-1,000 output tokens
 - **Aplikasi menengah** (5-10 halaman): ~3,000-8,000 output tokens
 - **Aplikasi kompleks** (full-stack dengan banyak fitur): ~10,000-30,000+ output tokens
 
-### 3. Pemilihan Model
-
-- **Hemat biaya**: `mistral/devstral-2`, `google/gemini-3-flash`
-- **Seimbang**: `minimax/minimax-m2.1`
-- **Premium**: `google/gemini-3-pro-preview`, `anthropic/claude-opus-4.5`
-
-### 4. Iterasi
+### 4. Iterasi dan Revisi
 
 - Setiap langkah/iterasi AI dikenakan biaya terpisah
 - Proyek kompleks mungkin memerlukan multiple langkah
-- **Tip**: Berikan requirements yang jelas dan lengkap untuk meminimalkan iterasi
-
-## Estimasi Biaya
-
-**Estimasi Kasar (menggunakan `google/gemini-3-flash`):**
-
-| Tipe Proyek | Estimasi Kredit | Estimasi Biaya (IDR) |
-|-------------|----------------|---------------------|
-| Landing page sederhana | 0.1 - 0.5 | Rp 100 - 500 |
-| Web app dasar (5-10 halaman) | 1 - 5 | Rp 1,000 - 5,000 |
-| Aplikasi menengah (full features) | 5 - 20 | Rp 5,000 - 20,000 |
-| Aplikasi full-stack kompleks | 20 - 100+ | Rp 20,000 - 100,000+ |
-
-<Warning>
-  Ini adalah estimasi kasar. Biaya aktual tergantung pada:
-  - Kompleksitas prompt
-  - Panjang response
-  - Jumlah iterasi
-  - Model yang dipilih
-  - Penggunaan token
-</Warning>
+- **Tip**: Berikan requirements yang jelas dan lengkap sejak awal untuk meminimalkan iterasi
 
 ## Tips untuk Mengoptimalkan Biaya
 
-1. **Buat prompt yang spesifik**: Requirements yang jelas mengurangi iterasi
-2. **Gunakan model yang sesuai**: Jangan gunakan model premium untuk tugas sederhana
-3. **Break down proyek kompleks**: Bangun secara bertahap daripada satu prompt besar
-4. **Review sebelum regenerate**: Periksa apakah edit kecil dapat memperbaiki masalah daripada regenerate
-5. **Monitor penggunaan**: Pantau saldo kredit dan pola penggunaan Anda
+1. **Pilih model yang tepat**: 
+   - Gunakan **Model Murah** untuk prototyping cepat
+   - Gunakan **Model Sedang** untuk sebagian besar aplikasi web (pilihan default yang baik)
+   - Gunakan **Model Mahal** hanya untuk fitur yang benar-benar kompleks
+
+2. **Buat prompt yang spesifik**: Requirements yang jelas dan lengkap mengurangi iterasi dan biaya
+
+3. **Bangun secara bertahap**: Break down proyek kompleks menjadi langkah-langkah kecil daripada satu prompt besar
+
+4. **Review sebelum regenerate**: Periksa apakah edit manual kecil dapat memperbaiki masalah daripada regenerate seluruhnya
+
+5. **Mulai dari yang sederhana**: Untuk proyek baru, mulai dengan landing page sederhana (Rp 10-20rb) dan kembangkan fitur secara bertahap
+
+6. **Monitor penggunaan**: Pantau saldo kredit dan pola penggunaan Anda untuk memahami biaya aktual
 
 ## Pembelian Kredit
 
@@ -163,6 +159,5 @@ Biaya sangat bervariasi tergantung pada:
 - **Total**: Rp 110,000
 
 <Note>
-  <b>Butuh bantuan?</b> Chat dengan{" "}
-  <a href="https://wa.me/6281317667719">Founder</a>!
+  <b>Butuh bantuan?</b> Chat dengan <a href="https://wa.me/6281317667719">Founder</a>!
 </Note>
